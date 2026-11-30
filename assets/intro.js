@@ -8,7 +8,7 @@
   // discrete ticks, booting up row by row, with a slow scanline passing down.
   const SHADES = [0.12, 0.28, 0.5, 0.85];
   // Now and then a dot lights up in one of the two accent colors (shirt blue, pastel coral).
-  const TINTS = ["255,255,255", "159,180,222", "229,138,128"];
+  const TINTS = ["255,255,255", "232,225,212", "192,138,98"];
   const ACCENT = 0.035;
   function dotField(canvas, opts) {
     const ctx = canvas.getContext("2d");

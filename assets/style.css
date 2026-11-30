@@ -1826,3 +1826,30 @@ body.dark .toolkit-panel .lp { background: transparent !important; border: 0 !im
 .ask-form .form-status.ok { color: var(--blue); }
 .ask-form .form-status.err { color: #ee9b92; }
 .ask-form button[disabled] { opacity: .6; cursor: wait; }
+
+/* =====================================================================
+   PALETTE (2026-11-30): bone lead + caramel support, pulled from the
+   headshot (warm white + hair highlights). Replaces the faded shirt
+   blue/red. --blue* = lead role, --red* = support role.
+   ===================================================================== */
+body.dark {
+  --bone: #e8e1d4; --caramel: #c08a62;
+  --blue: var(--bone); --blue-ink: var(--bone); --blue-soft: rgba(232, 225, 212, 0.1);
+  --red: var(--caramel); --red-ink: var(--caramel); --red-soft: rgba(192, 138, 98, 0.14);
+  --cobalt: var(--bone); --cobalt-soft: rgba(232, 225, 212, 0.1);
+}
+body.dark ::selection { background: rgba(192, 138, 98, .35); color: #fff; }
+.ask-form input:focus, .ask-form textarea:focus { box-shadow: 0 0 0 3px rgba(232, 225, 212, .16); }
+
+/* more caramel (2026-11-30): underlines, stat numbers, feature tiles */
+body.dark .hl, body.dark .hl.blue, body.dark .hl.pink, body.dark .outreach .hl, body.dark .band .hl {
+  background-image: linear-gradient(var(--caramel), var(--caramel));
+}
+body.dark .result:not(.feature) .big, body.dark .win:not(:first-child) .big { color: var(--caramel) !important; }
+body.dark .result.feature, body.dark .wins-4 .win:first-child { background: var(--caramel) !important; border-color: var(--caramel) !important; }
+body.dark .result.feature .big, body.dark .result.feature strong, body.dark .wins-4 .win:first-child .big { color: #0f1117 !important; }
+body.dark .result.feature p, body.dark .result.feature .co { color: #2a1d14 !important; }
+body.dark .btn, body.dark .band .btn { background: var(--caramel); color: #0f1117; border-color: var(--caramel); }
+body.dark .btn:hover, body.dark .band .btn:hover { background: var(--bone); border-color: var(--bone); color: #0f1117; }
+body.dark .btn.ghost, body.dark .contact-links .btn.pinkb { background: transparent; color: var(--caramel); border-color: var(--caramel); }
+body.dark .btn.ghost:hover, body.dark .contact-links .btn.pinkb:hover { background: rgba(192, 138, 98, .14); border-color: var(--caramel); color: var(--bone); }
