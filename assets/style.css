@@ -1853,3 +1853,4 @@ body.dark .btn, body.dark .band .btn { background: var(--caramel); color: #0f111
 body.dark .btn:hover, body.dark .band .btn:hover { background: var(--bone); border-color: var(--bone); color: #0f1117; }
 body.dark .btn.ghost, body.dark .contact-links .btn.pinkb { background: transparent; color: var(--caramel); border-color: var(--caramel); }
 body.dark .btn.ghost:hover, body.dark .contact-links .btn.pinkb:hover { background: rgba(192, 138, 98, .14); border-color: var(--caramel); color: var(--bone); }
+body.dark .hero-quote mark, body.dark mark { box-shadow: inset 0 -1px 0 var(--caramel); }
