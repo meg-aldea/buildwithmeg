@@ -1909,3 +1909,81 @@ body.intro-in .hero .polaroid-zone { transition-delay: .3s; }
 body.intro-mat .hero h1 .w { opacity: 1 !important; transform: none !important; animation: none !important; }
 body.intro-mat .hero .polaroid-zone { opacity: 1 !important; transform: none !important; transition: none !important; }
 body.intro-mat .hero .hl::after { animation-delay: 0s; }
+
+/* =====================================================================
+   SECTION COLORS (2026-11-30): AI = signal cyan, EdTech = chalkboard green.
+   On those pages the dots + decorative accents take the section color;
+   buttons, links, and the logo stay caramel/bone everywhere.
+   The nav shows each section's color as a small square on every page.
+   ===================================================================== */
+:root { --sec-ai: #3fd0e0; --sec-ed: #6fbf73; }
+body.sec-ai { --sec: var(--sec-ai); --sec-rgb: 63, 208, 224; }
+body.sec-edtech { --sec: var(--sec-ed); --sec-rgb: 111, 191, 115; }
+
+/* decorative accents */
+body.sec-ai .hl, body.sec-ai .hl.blue, body.sec-ai .hl.pink, body.sec-ai .outreach .hl,
+body.sec-edtech .hl, body.sec-edtech .hl.blue, body.sec-edtech .hl.pink, body.sec-edtech .outreach .hl {
+  background-image: linear-gradient(var(--sec), var(--sec)) !important;
+}
+body.sec-ai .step, body.sec-edtech .step { color: var(--sec); }
+body.sec-ai .step b, body.sec-edtech .step b { background: var(--sec); border-color: var(--sec); color: #0f1117; }
+body.sec-ai .problem .pain .cat, body.sec-ai .problem .fix strong,
+body.sec-edtech .problem .pain .cat, body.sec-edtech .problem .fix strong { color: var(--sec); }
+body.sec-ai .result:not(.feature) .big, body.sec-ai .win:not(:first-child) .big,
+body.sec-edtech .result:not(.feature) .big, body.sec-edtech .win:not(:first-child) .big { color: var(--sec) !important; }
+body.sec-ai .result.feature, body.sec-ai .wins-4 .win:first-child,
+body.sec-edtech .result.feature, body.sec-edtech .wins-4 .win:first-child { background: var(--sec) !important; border-color: var(--sec) !important; }
+body.sec-ai .result.feature p, body.sec-ai .result.feature .co,
+body.sec-edtech .result.feature p, body.sec-edtech .result.feature .co { color: #10241f !important; }
+body.sec-ai .car-dots button[aria-selected="true"], body.sec-edtech .car-dots button[aria-selected="true"] { background: var(--sec); }
+body.sec-ai .rail-progress i, body.sec-edtech .rail-progress i { background: var(--sec); }
+body.sec-ai .nav a.link[aria-current="page"], body.sec-edtech .nav a.link[aria-current="page"] { color: var(--sec); box-shadow: inset 2px 0 0 var(--sec); }
+
+/* nav markers on every page */
+body .nav a.link[href$="ai/"]::before, body .nav a.link[href$="edtech/"]::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; vertical-align: 1px; opacity: .55;
+}
+body .nav a.link[href$="ai/"]::before { background: var(--sec-ai); }
+body .nav a.link[href$="edtech/"]::before { background: var(--sec-ed); }
+body .nav a.link[href$="ai/"]:hover::before, body .nav a.link[href$="edtech/"]:hover::before { opacity: .9; }
+body .nav a.link[aria-current="page"]::before { opacity: 1; box-shadow: 0 0 8px currentColor; }
+/* AI / EdTech: no caramel next to cyan/green; remaining accents go bone, hovers take the section color */
+body.sec-ai, body.sec-edtech { --caramel: var(--bone); --red: var(--bone); --red-ink: var(--bone); --red-soft: rgba(232, 225, 212, .1); }
+body.sec-ai .btn:hover, body.sec-ai .band .btn:hover, body.sec-edtech .btn:hover, body.sec-edtech .band .btn:hover { background: var(--sec); border-color: var(--sec); color: #0f1117; }
+body.sec-ai .btn.ghost:hover, body.sec-ai .contact-links .btn.pinkb:hover, body.sec-edtech .btn.ghost:hover, body.sec-edtech .contact-links .btn.pinkb:hover { background: rgba(var(--sec-rgb), .12); border-color: var(--sec); color: var(--sec); }
+body.sec-ai ::selection, body.sec-edtech ::selection { background: rgba(var(--sec-rgb), .3); }
+/* softer section colors (2026-11-30): 50% for fills/lines/big numbers, ~70% for small text (readability) */
+body.sec-ai { --sec: #27707c; --sec-text: #3197a4; --sec-rgb: 39, 112, 124; }
+body.sec-edtech { --sec: #3f6845; --sec-text: #528b57; --sec-rgb: 63, 104, 69; }
+body.sec-ai .step, body.sec-edtech .step,
+body.sec-ai .problem .pain .cat, body.sec-ai .problem .fix strong,
+body.sec-edtech .problem .pain .cat, body.sec-edtech .problem .fix strong,
+body.sec-ai .nav a.link[aria-current="page"], body.sec-edtech .nav a.link[aria-current="page"] { color: var(--sec-text); }
+body.sec-ai .step b, body.sec-edtech .step b { color: var(--bone); }
+body.sec-ai .result.feature, body.sec-ai .result.feature *, body.sec-ai .wins-4 .win:first-child, body.sec-ai .wins-4 .win:first-child *,
+body.sec-edtech .result.feature, body.sec-edtech .result.feature *, body.sec-edtech .wins-4 .win:first-child, body.sec-edtech .wins-4 .win:first-child * { color: var(--bone) !important; }
+body.sec-ai .result.feature p, body.sec-ai .result.feature .co, body.sec-edtech .result.feature p, body.sec-edtech .result.feature .co,
+body.sec-ai .wins-4 .win:first-child p, body.sec-edtech .wins-4 .win:first-child p { color: rgba(232, 225, 212, .82) !important; }
+body.sec-ai .btn:hover, body.sec-ai .band .btn:hover, body.sec-edtech .btn:hover, body.sec-edtech .band .btn:hover { color: var(--bone); }
+body.sec-ai .btn.ghost:hover, body.sec-ai .contact-links .btn.pinkb:hover, body.sec-edtech .btn.ghost:hover, body.sec-edtech .contact-links .btn.pinkb:hover { color: var(--sec-text); }
+/* nav squares: half-strength section colors on every page */
+:root { --sec-ai: #27707c; --sec-ed: #3f6845; }
+body .nav a.link[href$="ai/"]::before, body .nav a.link[href$="edtech/"]::before { opacity: .85; }
+body .nav a.link[aria-current="page"]::before { opacity: 1; box-shadow: none; }
+body.dark.sec-ai .result.feature strong, body.dark.sec-ai .result.feature .big, body.dark.sec-ai .result.feature .big *,
+body.dark.sec-edtech .result.feature strong, body.dark.sec-edtech .result.feature .big, body.dark.sec-edtech .result.feature .big *,
+body.dark.sec-ai .wins-4 .win:first-child .big, body.dark.sec-ai .wins-4 .win:first-child p strong,
+body.dark.sec-edtech .wins-4 .win:first-child .big, body.dark.sec-edtech .wins-4 .win:first-child p strong { color: var(--bone) !important; }
+/* nav: section names in their color instead of a colored square */
+:root { --sec-ai-text: #3197a4; --sec-ed-text: #528b57; }
+body .nav a.link[href$="ai/"]::before, body .nav a.link[href$="edtech/"]::before { content: none; }
+body .nav a.link[href$="ai/"] { color: var(--sec-ai-text); }
+body .nav a.link[href$="edtech/"] { color: var(--sec-ed-text); }
+body .nav a.link[href$="ai/"]:hover { color: #3fd0e0; }
+body .nav a.link[href$="edtech/"]:hover { color: #6fbf73; }
+main .toc a, main .toc li a, main .chapters nav a { text-decoration: none !important; }
+/* real transparency (2026-11-30): section color at 50% alpha so the dot field twinkles through
+   tiles, badges, underlines, and big numbers; small text at 70% alpha */
+body.sec-ai { --sec: rgba(63, 208, 224, .5); --sec-text: rgba(63, 208, 224, .7); --sec-rgb: 63, 208, 224; }
+body.sec-edtech { --sec: rgba(111, 191, 115, .5); --sec-text: rgba(111, 191, 115, .7); --sec-rgb: 111, 191, 115; }
+:root { --sec-ai-text: rgba(63, 208, 224, .7); --sec-ed-text: rgba(111, 191, 115, .7); }

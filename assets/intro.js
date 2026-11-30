@@ -8,7 +8,10 @@
   // discrete ticks, booting up row by row, with a slow scanline passing down.
   const SHADES = [0.12, 0.28, 0.5, 0.85];
   // Now and then a dot lights up in one of the two accent colors (shirt blue, pastel coral).
-  const TINTS = ["255,255,255", "232,225,212", "192,138,98"];
+  let TINTS = ["255,255,255", "232,225,212", "192,138,98"];
+  // AI / EdTech pages: same neutral dots as the landing page, minus the caramel accent
+  // (the section color lives in the page accents; colored dots clashed with the photo)
+  if (document.body.classList.contains("sec-ai") || document.body.classList.contains("sec-edtech")) TINTS = ["255,255,255", "232,225,212", "232,225,212"];
   const ACCENT = 0.035;
   function dotField(canvas, opts) {
     const ctx = canvas.getContext("2d");
