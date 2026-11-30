@@ -1854,3 +1854,9 @@ body.dark .btn:hover, body.dark .band .btn:hover { background: var(--bone); bord
 body.dark .btn.ghost, body.dark .contact-links .btn.pinkb { background: transparent; color: var(--caramel); border-color: var(--caramel); }
 body.dark .btn.ghost:hover, body.dark .contact-links .btn.pinkb:hover { background: rgba(192, 138, 98, .14); border-color: var(--caramel); color: var(--bone); }
 body.dark .hero-quote mark, body.dark mark { box-shadow: inset 0 -1px 0 var(--caramel); }
+/* hero: golden triangle kicker under the h1 */
+.hero .tri { font: 500 .85rem/1.4 var(--mono, "JetBrains Mono", monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--caramel, #c08a62); margin: 18px 0 0; }
+.hero .tri + .lede { margin-top: 14px; }
+.hero h1 .hl.nowrap { white-space: nowrap; }
+/* playbook: caramel triangle markers (golden triangle) */
+.pb-steps li::before, .pb-steps-panel .pb-steps li::before { content: "\25B2  0" counter(pb); color: var(--caramel, #c08a62); white-space: pre; }
