@@ -18,10 +18,28 @@ if (hero) {
       if (n < words.length - 1) el.appendChild(document.createTextNode(" "));
     });
   });
-  // On the landing page the hero waits below a screen of dots: animate it in as it arrives.
-  if (document.querySelector(".intro-space") && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hero.classList.add("go"); io.disconnect(); } }, { threshold: 0.3 });
-    io.observe(hero);
+  // Landing page: open on the dots alone, then after a beat the hero builds itself
+  // (headline, photo, kicker, subline, buttons, nav rail). Any scroll, click, or key skips the wait.
+  const delay = Number(hero.dataset.introDelay || 0);
+  const canMask = CSS.supports("mask-image", "url(x)") || CSS.supports("-webkit-mask-image", "url(x)");
+  if (delay && !reduce && canMask) {
+    const b = document.body, q = (sel) => hero.querySelector(sel);
+    const pieces = [q(".step"), q("h1"), q(".polaroid"), q(".tri"), q(".lede"), q(".ctas")].filter(Boolean);
+    const CLEAR = "url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7)";
+    pieces.forEach((el) => { el.style.webkitMaskImage = el.style.maskImage = CLEAR;
+      el.style.webkitMaskSize = el.style.maskSize = "100% 100%"; el.style.webkitMaskRepeat = el.style.maskRepeat = "no-repeat"; });
+    b.classList.add("intro-mat", "rail-off");
+    hero.classList.add("go");
+    let done = false;
+    const finish = () => { b.classList.remove("rail-off"); };
+    const start = () => {
+      if (done) return; done = true;
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => removeEventListener(ev, start));
+      if (window.bwmMaterialize) window.bwmMaterialize(pieces, finish);
+      else { pieces.forEach((el) => { el.style.webkitMaskImage = el.style.maskImage = ""; }); finish(); }
+    };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, start, { passive: true }));
+    setTimeout(start, delay);
   } else requestAnimationFrame(() => hero.classList.add("go"));
 }
 

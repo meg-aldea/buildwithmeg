@@ -1879,3 +1879,33 @@ body.dark .hero-quote mark, body.dark mark { box-shadow: inset 0 -1px 0 var(--ca
 .pb-tri .tri-node rect { fill: var(--caramel, #c08a62); stroke: none; }
 .pb-tri .tri-node text { font-size: 17px; letter-spacing: .16em; fill: var(--bone, #e8e1d4); }
 .pb-tri .tri-center text { font-size: 17px; }
+
+/* reviewer feedback (2026-11-30): highlighted numbers are bold, not underlined
+   (underlines read as links); real text links are underlined */
+body.dark mark, body.dark .hero-quote mark, body.dark .project .stat mark {
+  box-shadow: none !important; background: none !important; text-decoration: none;
+  font-weight: 700; color: var(--ink);
+}
+body.dark .project .stat mark { color: var(--caramel); }
+.visit, .footer-min a, main p a:not(.btn), main li a:not(.btn):not(.link) {
+  text-decoration: underline; text-decoration-color: var(--caramel, #c08a62);
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.visit:hover, .footer-min a:hover, main p a:not(.btn):hover { text-decoration-thickness: 2px; }
+.toc a, .chapters a, nav a { text-decoration: none; }
+
+/* landing intro (2026-11-30): dots alone for ~2s, then the hero builds itself.
+   Replaces the dots-only opening screen + "scroll" hint. */
+.hero .step, .hero .tri, .hero .lede, .hero .ctas { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+body.intro-wait .hero .step, body.intro-wait .hero .tri, body.intro-wait .hero .lede, body.intro-wait .hero .ctas { opacity: 0; transform: translateY(14px); }
+body.intro-in .hero .tri { transition-delay: 1.25s; }
+body.intro-in .hero .lede { transition-delay: 1.45s; }
+body.intro-in .hero .ctas { transition-delay: 1.65s; }
+body.intro-in .nav { transition-delay: 1.8s; }
+.bg-assemble { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55; pointer-events: none; }
+body.intro-wait .hero h1::after { opacity: 0; animation: none; }
+body.intro-in .hero .polaroid-zone { transition-delay: .3s; }
+/* materialize intro: pieces sit in place, fully drawn, hidden only by their masks */
+body.intro-mat .hero h1 .w { opacity: 1 !important; transform: none !important; animation: none !important; }
+body.intro-mat .hero .polaroid-zone { opacity: 1 !important; transform: none !important; transition: none !important; }
+body.intro-mat .hero .hl::after { animation-delay: 0s; }

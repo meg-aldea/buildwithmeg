@@ -102,3 +102,82 @@
     dim();
   }
 })();
+
+// Landing intro (2026-11-30): the hero materializes out of the dot field.
+// Each hero element starts fully masked. Dots lift off the background grid and fly to
+// spots on the text/photo; where a dot lands, the element's real pixels show through
+// (the dot "becomes" those pixels). Everything between landed dots fades in from black
+// over ~1s. site.js calls window.bwmMaterialize(elements, done).
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const TINT = ["232,225,212", "192,138,98"];
+  const MASK = (el, url) => { el.style.webkitMaskImage = el.style.maskImage = url; };
+  window.bwmMaterialize = (els, done) => {
+    const W = innerWidth, H = innerHeight, GAP = 26, FLY = 850, SPREAD = 1150, FADE = 1000, SQ = 5;
+    const cv = document.createElement("canvas");
+    cv.className = "bg-assemble"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    const ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const items = [], parts = [];
+    els.forEach((el, idx) => {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H) { MASK(el, ""); return; }
+      const w = Math.ceil(r.width), h = Math.ceil(r.height);
+      const mask = document.createElement("canvas"); mask.width = w; mask.height = h;
+      const dots = document.createElement("canvas"); dots.width = w; dots.height = h;
+      const it = { el, r, w, h, mask, mc: mask.getContext("2d"), dc: dots.getContext("2d"), dots };
+      items.push(it);
+      // aim dots at the ink: text line boxes for text, the whole frame for the photo
+      let boxes = [r];
+      if (!el.querySelector("img")) {
+        const rg = document.createRange(); rg.selectNodeContents(el);
+        const lines = [...rg.getClientRects()].filter((b) => b.width > 2 && b.height > 2);
+        if (lines.length) boxes = lines;
+      }
+      const total = boxes.reduce((a, b) => a + b.width * b.height, 0);
+      const n = Math.max(40, Math.min(2600, Math.round(total / 55)));
+      for (let k = 0; k < n; k++) {
+        let pick = Math.random() * total, b = boxes[0];
+        for (const bx of boxes) { pick -= bx.width * bx.height; if (pick <= 0) { b = bx; break; } }
+        const gx = b.left + Math.random() * b.width, gy = b.top + Math.random() * b.height;
+        parts.push({
+          it, lx: gx - r.left, ly: gy - r.top, tx: gx, ty: gy,
+          sx: GAP / 2 + Math.floor(Math.random() * (W / GAP)) * GAP,
+          sy: GAP / 2 + Math.floor(Math.random() * (H / GAP)) * GAP,
+          t0: idx * 110 + Math.random() * SPREAD, c: Math.random() < 0.15 ? 1 : 0, landed: false,
+        });
+      }
+    });
+    if (!parts.length) { cv.remove(); done && done(); return; }
+    const first = Math.min(...parts.map((p) => p.t0)) + FLY;
+    const last = Math.max(...parts.map((p) => p.t0)) + FLY;
+    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const start = performance.now();
+    let n = 0;
+    const frame = (now) => {
+      const t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of parts) {
+        if (p.landed) continue;
+        const k = (t - p.t0) / FLY;
+        if (k < 0) { ctx.fillStyle = `rgba(${TINT[p.c]},.5)`; ctx.fillRect(p.sx - 2, p.sy - 2, 4, 4); continue; }
+        if (k >= 1) { p.landed = true; p.it.dc.fillRect(p.lx - SQ / 2, p.ly - SQ / 2, SQ, SQ); continue; }
+        const e = ease(k), x = p.sx + (p.tx - p.sx) * e, y = p.sy + (p.ty - p.sy) * e;
+        ctx.fillStyle = `rgba(${TINT[p.c]},.92)`; ctx.fillRect(x - 2, y - 2, 4, 4);
+      }
+      const base = Math.max(0, Math.min(1, (t - first) / FADE));          // the rest fades in from black
+      if (n++ % 2 === 0 || base >= 1) for (const it of items) {
+        it.mc.clearRect(0, 0, it.w, it.h);
+        it.mc.globalAlpha = base; it.mc.fillRect(0, 0, it.w, it.h);
+        it.mc.globalAlpha = 1; it.mc.drawImage(it.dots, 0, 0);
+        MASK(it.el, `url(${it.mask.toDataURL()})`);
+      }
+      if (t < Math.max(last, first + FADE) + 60) requestAnimationFrame(frame);
+      else { items.forEach((it) => MASK(it.el, "")); cv.remove(); done && done(); }
+    };
+    requestAnimationFrame(frame);
+  };
+})();
