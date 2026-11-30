@@ -1860,3 +1860,22 @@ body.dark .hero-quote mark, body.dark mark { box-shadow: inset 0 -1px 0 var(--ca
 .hero h1 .hl.nowrap { white-space: nowrap; }
 /* playbook: caramel triangle markers (golden triangle) */
 .pb-steps li::before, .pb-steps-panel .pb-steps li::before { content: "\25B2  0" counter(pb); color: var(--caramel, #c08a62); white-space: pre; }
+/* playbook as a golden triangle (2026-11-30): steps 01-03 on the vertices, 04 (measure + repeat) loops in the center */
+.pb-steps li::before, .pb-steps-panel .pb-steps li::before { content: "0" counter(pb); white-space: normal; }
+.pb-tri-wrap { display: grid; grid-template-columns: minmax(220px, 380px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.pb-tri { width: 100%; height: auto; overflow: visible; }
+.pb-tri .tri-fill { fill: rgba(192, 138, 98, .07); }
+.pb-tri .tri-edge { fill: none; stroke: var(--caramel, #c08a62); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1) .2s; }
+.pb-tri.in .tri-edge { stroke-dashoffset: 0; }
+.pb-tri .tri-node rect { fill: #0f1117; stroke: var(--caramel, #c08a62); stroke-width: 2; }
+.pb-tri text { font: 500 20px var(--mono, "JetBrains Mono", monospace); fill: var(--bone, #e8e1d4); text-anchor: middle; letter-spacing: .04em; }
+.pb-tri .tri-center path { fill: none; stroke: var(--caramel, #c08a62); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1s ease 1.6s; }
+.pb-tri .tri-center polygon { fill: var(--caramel, #c08a62); opacity: 0; transition: opacity .3s ease 2.5s; }
+.pb-tri.in .tri-center path { stroke-dashoffset: 0; }
+.pb-tri.in .tri-center polygon { opacity: 1; }
+.pb-tri .tri-center text { fill: var(--caramel, #c08a62); }
+@media (prefers-reduced-motion: reduce) { .pb-tri .tri-edge, .pb-tri .tri-center path { stroke-dashoffset: 0; transition: none; } .pb-tri .tri-center polygon { opacity: 1; transition: none; } }
+@media (max-width: 760px) { .pb-tri-wrap { grid-template-columns: 1fr; } .pb-tri { max-width: 240px; } }
+.pb-tri .tri-node rect { fill: var(--caramel, #c08a62); stroke: none; }
+.pb-tri .tri-node text { font-size: 17px; letter-spacing: .16em; fill: var(--bone, #e8e1d4); }
+.pb-tri .tri-center text { font-size: 17px; }
