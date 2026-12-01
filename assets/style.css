@@ -1987,3 +1987,6 @@ main .toc a, main .toc li a, main .chapters nav a { text-decoration: none !impor
 body.sec-ai { --sec: rgba(63, 208, 224, .5); --sec-text: rgba(63, 208, 224, .7); --sec-rgb: 63, 208, 224; }
 body.sec-edtech { --sec: rgba(111, 191, 115, .5); --sec-text: rgba(111, 191, 115, .7); --sec-rgb: 111, 191, 115; }
 :root { --sec-ai-text: rgba(63, 208, 224, .7); --sec-ed-text: rgba(111, 191, 115, .7); }
+.hero .tri + .ctas { margin-top: 30px; }
+.hero .tri { letter-spacing: .07em; font-size: .82rem; white-space: nowrap; }
+@media (max-width: 1100px) { .hero .tri { white-space: normal; } }
