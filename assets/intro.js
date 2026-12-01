@@ -115,8 +115,9 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const TINT = ["232,225,212", "192,138,98"];
   const MASK = (el, url) => { el.style.webkitMaskImage = el.style.maskImage = url; };
-  window.bwmMaterialize = (els, done) => {
-    const W = innerWidth, H = innerHeight, GAP = 26, FLY = 850, SPREAD = 1150, FADE = 1000, SQ = 5;
+  window.bwmMaterialize = (els, done, opt = {}) => {
+    const W = innerWidth, H = innerHeight, GAP = 26, SQ = 5;
+    const FLY = opt.fly ?? 850, SPREAD = opt.spread ?? 1150, FADE = opt.fade ?? 1000;
     const cv = document.createElement("canvas");
     cv.className = "bg-assemble"; cv.setAttribute("aria-hidden", "true");
     document.body.appendChild(cv);
@@ -150,12 +151,13 @@
           it, lx: gx - r.left, ly: gy - r.top, tx: gx, ty: gy,
           sx: GAP / 2 + Math.floor(Math.random() * (W / GAP)) * GAP,
           sy: GAP / 2 + Math.floor(Math.random() * (H / GAP)) * GAP,
-          t0: idx * 110 + Math.random() * SPREAD, c: Math.random() < 0.15 ? 1 : 0, landed: false,
+          t0: (opt.stagger ?? 110) * idx + Math.random() * SPREAD, c: Math.random() < 0.15 ? 1 : 0, landed: false,
         });
       }
     });
     if (!parts.length) { cv.remove(); done && done(); return; }
-    const first = Math.min(...parts.map((p) => p.t0)) + FLY;
+    // fade normally starts when the first dots land; opt.fadeAt lets the caller pin it (ms after start)
+    const first = opt.fadeAt ?? (Math.min(...parts.map((p) => p.t0)) + FLY);
     const last = Math.max(...parts.map((p) => p.t0)) + FLY;
     const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
     const start = performance.now();

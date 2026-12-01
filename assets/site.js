@@ -35,11 +35,15 @@ if (hero) {
     const start = () => {
       if (done) return; done = true;
       ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => removeEventListener(ev, start));
-      if (window.bwmMaterialize) window.bwmMaterialize(pieces, finish);
+      // timed so the hero is fully visible at APPEAR ms after the page started loading:
+      // fade runs LEAD ms and ends exactly at APPEAR; dots fly in over the same window
+      if (window.bwmMaterialize) window.bwmMaterialize(pieces, finish, { fly: 600, spread: 300, stagger: 40, fadeAt: 0, fade: Math.max(300, APPEAR - performance.now()) });
       else { pieces.forEach((el) => { el.style.webkitMaskImage = el.style.maskImage = ""; }); finish(); }
     };
     ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, start, { passive: true }));
-    setTimeout(start, delay);
+    // data-intro-delay = when the hero is fully visible, measured from page load (not script run)
+    const APPEAR = delay, LEAD = 800;
+    setTimeout(start, Math.max(0, APPEAR - LEAD - performance.now()));
   } else requestAnimationFrame(() => hero.classList.add("go"));
 }
 
