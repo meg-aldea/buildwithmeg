@@ -66,30 +66,33 @@ if (reduce || !("IntersectionObserver" in window)) {
   reveals.forEach((el) => io.observe(el));
 }
 
-// Count-up numbers: <span data-count="28" data-decimals="0" data-suffix="%">
+// Count-up numbers: <span data-count="28" data-decimals="0" data-suffix="%">28%</span>
+// The real value stays in the DOM (visually hidden) so crawlers and screen readers
+// always read the final number; only an aria-hidden copy animates from zero.
 const counters = document.querySelectorAll("[data-count]");
+const fmt = (el, v) => v.toFixed(parseInt(el.dataset.decimals || "0", 10)) + (el.dataset.suffix || "");
 const runCount = (el) => {
   const target = parseFloat(el.dataset.count);
-  const dec = parseInt(el.dataset.decimals || "0", 10);
-  const suffix = el.dataset.suffix || "";
+  const out = el._anim || el;
   const start = performance.now();
   const dur = 1200;
   const step = (t) => {
     const p = Math.min((t - start) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = (target * eased).toFixed(dec) + suffix;
+    out.textContent = fmt(el, target * (1 - Math.pow(1 - p, 3)));
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 };
-if (reduce || !("IntersectionObserver" in window)) {
+if (!reduce && "IntersectionObserver" in window) {
   counters.forEach((el) => {
-    el.textContent = parseFloat(el.dataset.count).toFixed(parseInt(el.dataset.decimals || "0", 10)) + (el.dataset.suffix || "");
-  });
-} else {
-  // start every counter at zero right away so the count-up is always visible
-  counters.forEach((el) => {
-    el.textContent = (0).toFixed(parseInt(el.dataset.decimals || "0", 10)) + (el.dataset.suffix || "");
+    const real = document.createElement("span");
+    real.className = "sr-only";
+    real.textContent = el.textContent.trim() || fmt(el, parseFloat(el.dataset.count));
+    const anim = document.createElement("span");
+    anim.setAttribute("aria-hidden", "true");
+    anim.textContent = fmt(el, 0);
+    el.replaceChildren(real, anim);
+    el._anim = anim;
   });
   const cio = new IntersectionObserver(
     (entries) => {
