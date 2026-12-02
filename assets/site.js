@@ -68,17 +68,18 @@ if (reduce || !("IntersectionObserver" in window)) {
 
 // Count-up numbers: <span data-count="28" data-decimals="0" data-suffix="%">28%</span>
 // The real value stays in the DOM (visually hidden) so crawlers and screen readers
-// always read the final number; only an aria-hidden copy animates from zero.
+// always read the final number. The animated copy is drawn with CSS (attr), so it
+// adds no text to the DOM and text extraction never sees a duplicate "0K".
 const counters = document.querySelectorAll("[data-count]");
 const fmt = (el, v) => v.toFixed(parseInt(el.dataset.decimals || "0", 10)) + (el.dataset.suffix || "");
 const runCount = (el) => {
   const target = parseFloat(el.dataset.count);
-  const out = el._anim || el;
   const start = performance.now();
   const dur = 1200;
   const step = (t) => {
     const p = Math.min((t - start) / dur, 1);
-    out.textContent = fmt(el, target * (1 - Math.pow(1 - p, 3)));
+    const v = fmt(el, target * (1 - Math.pow(1 - p, 3)));
+    if (el._anim) el._anim.dataset.v = v; else el.textContent = v;
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -90,7 +91,8 @@ if (!reduce && "IntersectionObserver" in window) {
     real.textContent = el.textContent.trim() || fmt(el, parseFloat(el.dataset.count));
     const anim = document.createElement("span");
     anim.setAttribute("aria-hidden", "true");
-    anim.textContent = fmt(el, 0);
+    anim.className = "count-anim";
+    anim.dataset.v = fmt(el, 0); // drawn via CSS ::before, so it never enters the page text
     el.replaceChildren(real, anim);
     el._anim = anim;
   });
