@@ -1994,3 +1994,6 @@ body.sec-edtech { --sec: rgba(111, 191, 115, .5); --sec-text: rgba(111, 191, 115
 /* visually hidden but present for crawlers + screen readers */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .count-anim::before{content:attr(data-v)}
+/* hero without photo (AI page): single column, wider text */
+.hero.hero-solo .wrap { grid-template-columns: 1fr; }
+.hero.hero-solo .lede { max-width: 62ch; }
