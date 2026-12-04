@@ -2026,3 +2026,13 @@ body.sec-edtech .nav a.link[aria-current="page"] { color: var(--sec-ed-text); bo
 .toc a { font-size: .98rem; transition: font-size .2s, color .2s, background .2s; }
 .toc a::before { font-size: .78rem; }
 .toc a.on, body.dark .toc a.on { font-size: 1.18rem; font-weight: 700; color: var(--ink); border-left-color: var(--caramel); }
+/* hired-to-fix cards link to their portfolio entries */
+.problem .co a { color: inherit; text-decoration: underline; text-decoration-color: var(--caramel); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.problem .co a:hover { color: var(--caramel); }
+.project[id] { scroll-margin-top: 32px; }
+/* portfolio meta line (dates, role, type, tracks): larger */
+.project .meta span, .project .meta .yr, .project .meta .trk { font-size: .9rem; letter-spacing: .07em; }
+.project .meta .yr { font-size: .95rem; }
+.project .meta .trk.ai { color: var(--sec-ai-text); }
+.project .meta .trk.edtech { color: var(--sec-ed-text); }
+.project .meta .br { flex-basis: 100%; height: 4px; }
