@@ -2036,3 +2036,43 @@ body.sec-edtech .nav a.link[aria-current="page"] { color: var(--sec-ed-text); bo
 .project .meta .trk.ai { color: var(--sec-ai-text); }
 .project .meta .trk.edtech { color: var(--sec-ed-text); }
 .project .meta .br { flex-basis: 100%; height: 4px; }
+
+/* =====================================================================
+   2026-12-04: highlighter for heading/subheader highlights (links keep the
+   thin caramel underline). A translucent marker band behind the lower part
+   of the words, swiped in left to right.
+   ===================================================================== */
+body.dark .hl, body.dark .hl.blue, body.dark .hl.pink, body.dark .outreach .hl, body.dark .band .hl {
+  background-image: linear-gradient(rgba(192, 138, 98, .42), rgba(192, 138, 98, .42)) !important;
+  background-position: 0 86%; background-size: 0% .38em;
+  padding-inline: .06em; margin-inline: -.06em; border-radius: 2px;
+  transition: background-size .8s cubic-bezier(.65,0,.25,1);
+}
+body.dark .reveal.in .hl, body.dark .hero.go .hl, body.dark .page-head .hl { background-size: 100% .38em; }
+body.dark .page-head .hl { animation: hlswipe .8s cubic-bezier(.65,0,.25,1) .5s both; }
+@keyframes hlswipe { from { background-size: 0% .38em; } to { background-size: 100% .38em; } }
+body.sec-ai .hl, body.sec-ai .hl.blue, body.sec-ai .hl.pink, body.sec-ai .outreach .hl,
+body.sec-edtech .hl, body.sec-edtech .hl.blue, body.sec-edtech .hl.pink, body.sec-edtech .outreach .hl {
+  background-image: linear-gradient(rgba(var(--sec-rgb), .4), rgba(var(--sec-rgb), .4)) !important;
+}
+@media (prefers-reduced-motion: reduce) { body.dark .hl { background-size: 100% .38em !important; animation: none !important; } }
+
+/* testimonials: bigger name + title */
+.quote-card cite { font-size: 1rem; }
+.quote-card cite strong { font-size: 1.25rem; }
+.quote-sm cite { font-size: .95rem; }
+.quote-sm cite strong { font-size: 1.12rem; }
+
+/* landing subheader line: bigger */
+.hero .tri { font-size: 1.1rem; letter-spacing: .06em; }
+
+/* scroll progress: full-height line on the rail's right edge, so the fill maps 1:1 to the page */
+@media (min-width: 861px) {
+  body .nav .rail-progress { position: absolute; top: 0; bottom: 0; right: -1px; height: auto; width: 2px; margin: 0; background: transparent; }
+}
+/* portfolio "visit" links look like every other link on the site */
+.project .visit, .project .visit:hover {
+  font: 500 1rem/1.4 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--caramel); text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.project .visit:hover { text-decoration-thickness: 2px; }

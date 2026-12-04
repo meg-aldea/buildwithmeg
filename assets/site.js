@@ -236,8 +236,13 @@ document.querySelectorAll('.carousel').forEach((car) => {
     prog.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max) : 0);
     if (intro) document.body.classList.toggle("rail-off", scrollY < intro.offsetHeight * 0.6 && !nav.classList.contains("open"));
   };
-  addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", update);
+  let queued = false;
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  addEventListener("load", schedule);
+  document.addEventListener("toggle", schedule, true); // portfolio Details open/close changes page height
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
   update();
 })();
 
