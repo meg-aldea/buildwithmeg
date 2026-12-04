@@ -1997,3 +1997,11 @@ body.sec-edtech { --sec: rgba(111, 191, 115, .5); --sec-text: rgba(111, 191, 115
 /* hero without photo (AI page): single column, wider text */
 .hero.hero-solo .wrap { grid-template-columns: 1fr; }
 .hero.hero-solo .lede { max-width: 62ch; }
+/* nav accessibility (2026-12-04): small rail text gets solid, lighter section colors (no alpha) for contrast */
+:root { --sec-ai-text: #6fe3f0; --sec-ed-text: #9ad89e; }
+body .nav a.link[href$="ai/"]:hover { color: #b3f1f8; }
+body .nav a.link[href$="edtech/"]:hover { color: #c6ebc8; }
+body.sec-ai .nav a.link[aria-current="page"] { color: var(--sec-ai-text); box-shadow: inset 2px 0 0 var(--sec-ai-text); }
+body.sec-edtech .nav a.link[aria-current="page"] { color: var(--sec-ed-text); box-shadow: inset 2px 0 0 var(--sec-ed-text); }
+/* "you are here": current page is larger in the rail */
+body .nav a.link[aria-current="page"] { font-size: .9rem; letter-spacing: .14em; }
