@@ -2003,5 +2003,26 @@ body .nav a.link[href$="ai/"]:hover { color: #b3f1f8; }
 body .nav a.link[href$="edtech/"]:hover { color: #c6ebc8; }
 body.sec-ai .nav a.link[aria-current="page"] { color: var(--sec-ai-text); box-shadow: inset 2px 0 0 var(--sec-ai-text); }
 body.sec-edtech .nav a.link[aria-current="page"] { color: var(--sec-ed-text); box-shadow: inset 2px 0 0 var(--sec-ed-text); }
-/* "you are here": current page is larger in the rail */
-body .nav a.link[aria-current="page"] { font-size: .9rem; letter-spacing: .14em; }
+
+/* =====================================================================
+   "YOU ARE HERE" (2026-12-04): bigger toggles everywhere; the selected one
+   is larger still. Rail, portfolio filter tabs, About chapter list.
+   ===================================================================== */
+@media (min-width: 861px) {
+  body .nav { width: 168px; }
+  body { padding-left: 168px; }
+  body .nav a.link { font-size: .82rem; letter-spacing: .16em; padding-block: 12px; transition: font-size .2s, color .2s; }
+  body .nav a.link[aria-current="page"] { font-size: 1.02rem; letter-spacing: .1em; }
+}
+/* portfolio filter tabs */
+.filters { align-items: flex-end; gap: 34px; }
+.filter, .filter:hover { font-size: 1.15rem; transition: font-size .2s, color .2s; }
+.filter[aria-pressed="true"] { font-size: 1.5rem; font-weight: 600; border-bottom-width: 3px; border-bottom-color: var(--caramel); }
+.filter[data-f="ai"], .filter[data-f="ai"]:hover { color: var(--sec-ai-text); }
+.filter[data-f="edtech"], .filter[data-f="edtech"]:hover { color: var(--sec-ed-text); }
+.filter[data-f="ai"][aria-pressed="true"] { border-bottom-color: var(--sec-ai-text); }
+.filter[data-f="edtech"][aria-pressed="true"] { border-bottom-color: var(--sec-ed-text); }
+/* About chapter list */
+.toc a { font-size: .98rem; transition: font-size .2s, color .2s, background .2s; }
+.toc a::before { font-size: .78rem; }
+.toc a.on, body.dark .toc a.on { font-size: 1.18rem; font-weight: 700; color: var(--ink); border-left-color: var(--caramel); }
